@@ -9,11 +9,13 @@ ENGINE="$ROOT/engine/Ikemen-GO"
 export GOTOOLCHAIN="${GOTOOLCHAIN:-auto}"
 
 case "$(uname -s)" in
-  Linux)  TARGET=Linux;  OUT=Ikemen_GO ;;
-  Darwin) TARGET=MacOS;  OUT=Ikemen_GO ;;
-  *)      TARGET=Win64;  OUT=Ikemen_GO.exe ;;
+  Linux)  TARGET=Linux;  BIN=Ikemen_GO_Linux; OUT=Ikemen_GO ;;
+  Darwin) TARGET=MacOS;  BIN=Ikemen_GO_MacOS; OUT=Ikemen_GO ;;
+  *)      TARGET=Win64;  BIN=Ikemen_GO.exe;   OUT=Ikemen_GO.exe ;;
 esac
 
 ( cd "$ENGINE" && ./build/build.sh "$TARGET" )
-cp "$ENGINE/bin/$OUT" "$ROOT/game/$OUT"
+cp "$ENGINE/$BIN" "$ROOT/game/$OUT"
+# bundled runtime libs (FFmpeg/SDL2/libxmp); the binary finds them via rpath
+[ -d "$ENGINE/lib" ] && rm -rf "$ROOT/game/lib" && cp -a "$ENGINE/lib" "$ROOT/game/lib"
 echo "Built: game/$OUT"

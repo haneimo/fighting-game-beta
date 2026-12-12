@@ -4,5 +4,6 @@ game/Ikemen_GO.exe
 game/save/*
 !game/save/.gitkeep
 game/debug/
-game/data/config.ini
+game/save/config.ini
 game/*.log
+game/lib/

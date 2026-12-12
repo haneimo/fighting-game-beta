@@ -1,0 +1,14 @@
+; Character / stage roster. Add entries as you add content.
+; Format: charname, stagefile [, options]   (see engine docs for slot{} / order= etc.)
+[Characters]
+kfm, stages/kfm.def
+randomselect
+
+[ExtraStages]
+stages/stage0.def
+stages/stage1.def
+stages/kfm.def
+
+[Options]
+arcade.maxmatches = 6,1,1,0,0,0,0,0,0,0
+team.maxmatches = 4,1,1,0,0,0,0,0,0,0
