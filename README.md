@@ -42,6 +42,12 @@ git clone --recurse-submodules <this repo>
 
 動作確認の直接起動: `./scripts/run.sh -p1 kfm -p2 kfm -s stages/stage0.def`
 
+## 自作キャラの雛形 (`game/chars/template`)
+
+P/K 2ボタンの最小キャラ(仮絵)。立ち/しゃがみ/ジャンプの各P・K、歩き、前後ジャンプ、ガード、
+立ち・しゃがみ・空中・ダウンのやられまで動く。詳細は `game/chars/template/README.md`。
+`./scripts/run.sh -p1 template -p2 kfm -s stages/stage0.def` で確認できる。
+
 ## キャラ・ステージの追加
 
 - キャラ: `game/chars/<name>/` に配置し、`game/data/select.def` の `[Characters]` に `<name>` を追記。

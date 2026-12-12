@@ -1,0 +1,29 @@
+; Template fighter (placeholder art, 2-button: P / K)
+; Copy this folder to start a new character, then rename the files and edit this def.
+
+[Info]
+name = "Template"
+displayname = "Template"
+versiondate = 12,12,2026
+mugenversion = 1.1
+author = "fighting-game-beta"
+pal.defaults = 1,2,3,4
+localcoord = 320,240
+
+[Files]
+cmd      = template.cmd
+cns      = template.cns
+st       = template.cns
+stcommon = common1.cns
+sprite   = template.sff
+anim     = template.air
+pal1 = template_1.act
+pal2 = template_2.act
+pal3 = template_3.act
+pal4 = template_4.act
+
+[Palette Keymap]
+a = 1
+b = 2
+c = 3
+x = 4

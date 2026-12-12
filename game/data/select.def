@@ -2,6 +2,7 @@
 ; Format: charname, stagefile [, options]   (see engine docs for slot{} / order= etc.)
 [Characters]
 kfm, stages/kfm.def
+template, stages/stage0.def
 randomselect
 
 [ExtraStages]
