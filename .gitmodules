@@ -1,0 +1,3 @@
+[submodule "engine/Ikemen-GO"]
+	path = engine/Ikemen-GO
+	url = https://github.com/ikemen-engine/Ikemen-GO

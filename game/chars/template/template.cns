@@ -1,0 +1,331 @@
+; Constants and states for the template fighter.
+; Numbering follows the MUGEN convention:
+;   0-199 common (supplied by the engine: stand/walk/crouch/jump/guard), 170-195 win/lose
+;   200 stand P, 230 stand K, 400 crouch P, 430 crouch K, 600 jump P, 630 jump K
+;   5000+ get-hit (supplied by the engine; this file only supplies animations for them)
+
+[Data]
+life = 1000
+attack = 100
+defence = 100
+fall.defence_up = 50
+liedown.time = 60
+airjuggle = 15
+sparkno = 2
+guard.sparkno = 40
+KO.echo = 0
+volume = 0
+IntPersistIndex = 60
+FloatPersistIndex = 40
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 15
+ground.front = 16
+air.back = 12
+air.front = 12
+height = 70
+attack.dist = 160
+proj.attack.dist = 90
+proj.doscale = 0
+head.pos = -5, -84
+mid.pos = -5, -56
+shadowoffset = 0
+draw.offset = 0,0
+
+[Velocity]
+walk.fwd  = 2.4
+walk.back = -2.2
+run.fwd  = 4.6, 0
+run.back = -4.5,-3.8
+jump.neu = 0,-8.4
+jump.back = -2.55
+jump.fwd = 2.5
+runjump.back = -2.55,-8.1
+runjump.fwd = 4,-8.1
+airjump.neu = 0,-8.1
+airjump.back = -2.55
+airjump.fwd = 2.5
+air.gethit.groundrecover = -.15,-3.5
+air.gethit.airrecover.mul = .5,.2
+air.gethit.airrecover.add = 0,-4.5
+air.gethit.airrecover.back = -1
+air.gethit.airrecover.fwd = 0
+air.gethit.airrecover.up = -2
+air.gethit.airrecover.down = 1.5
+
+[Movement]
+airjump.num = 0
+airjump.height = 35
+yaccel = .44
+stand.friction = .85
+crouch.friction = .82
+stand.friction.threshold = 2
+crouch.friction.threshold = .05
+air.gethit.groundlevel = 25
+air.gethit.groundrecover.ground.threshold = -20
+air.gethit.groundrecover.groundlevel = 10
+air.gethit.airrecover.threshold = -1
+air.gethit.airrecover.yaccel = .35
+air.gethit.trip.groundlevel = 15
+down.bounce.offset = 0, 20
+down.bounce.yaccel = .4
+down.bounce.groundlevel = 12
+down.friction.threshold = .05
+
+[Quotes]
+victory1 = "..."
+
+;---------------------------------------------------------------------------
+; Win pose
+[Statedef 180]
+type = S
+
+[State 180, 1]
+type = ChangeState
+trigger1 = Time = 0
+value = 181
+
+[Statedef 181]
+type = S
+ctrl = 0
+anim = 181
+velset = 0,0
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Stand P
+[Statedef 200]
+type    = S
+movetype= A
+physics = S
+juggle  = 1
+velset  = 0,0
+ctrl    = 0
+anim    = 200
+poweradd= 10
+sprpriority = 2
+
+[State 200, hit]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, NA
+damage = 30, 0
+animtype = Light
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 8, 8
+sparkno = 0
+sparkxy = -10, -70
+hitsound = F5, 0
+guardsound = F6, 0
+ground.type = High
+ground.slidetime = 5
+ground.hittime = 12
+ground.velocity = -3
+air.velocity = -2, -3
+air.hittime = 15
+
+[State 200, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Stand K
+[Statedef 230]
+type    = S
+movetype= A
+physics = S
+juggle  = 1
+velset  = 0,0
+ctrl    = 0
+anim    = 230
+poweradd= 15
+sprpriority = 2
+
+[State 230, hit]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, NA
+damage = 45, 0
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 10, 10
+sparkno = 1
+sparkxy = -10, -40
+hitsound = F5, 1
+guardsound = F6, 0
+ground.type = High
+ground.slidetime = 8
+ground.hittime = 15
+ground.velocity = -5
+air.velocity = -3, -4
+air.hittime = 18
+
+[State 230, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Crouch P
+[Statedef 400]
+type    = C
+movetype= A
+physics = C
+juggle  = 1
+ctrl    = 0
+anim    = 400
+poweradd= 8
+sprpriority = 2
+
+[State 400, hit]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = C, NA
+damage = 25, 0
+animtype = Light
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 8, 8
+sparkno = 0
+sparkxy = -10, -40
+hitsound = F5, 0
+guardsound = F6, 0
+ground.type = High
+ground.slidetime = 5
+ground.hittime = 11
+ground.velocity = -2.5
+air.velocity = -2, -3
+air.hittime = 15
+
+[State 400, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Crouch K (low sweep, knocks down)
+[Statedef 430]
+type    = C
+movetype= A
+physics = C
+juggle  = 1
+ctrl    = 0
+anim    = 430
+poweradd= 12
+sprpriority = 2
+
+[State 430, hit]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = C, NA
+damage = 40, 0
+animtype = Back
+guardflag = L
+hitflag = MAF
+priority = 3, Hit
+pausetime = 10, 10
+sparkno = 1
+sparkxy = -10, -8
+hitsound = F5, 1
+guardsound = F6, 0
+ground.type = Low
+ground.slidetime = 10
+ground.hittime = 16
+ground.velocity = -3.5, -4.5
+air.velocity = -2.5, -4.5
+air.hittime = 20
+fall = 1
+fall.recover = 0
+
+[State 430, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Jump P
+[Statedef 600]
+type    = A
+movetype= A
+physics = A
+juggle  = 2
+poweradd= 5
+ctrl    = 0
+anim    = 600
+sprpriority = 2
+
+[State 600, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = A, NA
+damage = 25, 0
+animtype = Light
+guardflag = HA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 7, 8
+sparkno = 0
+sparkxy = -10, -56
+hitsound = F5, 0
+guardsound = F6, 0
+ground.type = High
+ground.slidetime = 5
+ground.hittime = 10
+ground.velocity = -4
+air.velocity = -1.5, -3
+air.hittime = 14
+
+[State 600, ctrl]
+type = CtrlSet
+trigger1 = Time = 20
+value = 1
+
+;---------------------------------------------------------------------------
+; Jump K
+[Statedef 630]
+type    = A
+movetype= A
+physics = A
+juggle  = 2
+poweradd= 8
+ctrl    = 0
+anim    = 630
+sprpriority = 2
+
+[State 630, hit]
+type = HitDef
+trigger1 = Time = 0
+attr = A, NA
+damage = 40, 0
+animtype = Medium
+guardflag = HA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 8, 9
+sparkno = 1
+sparkxy = -10, -28
+hitsound = F5, 1
+guardsound = F6, 0
+ground.type = High
+ground.slidetime = 6
+ground.hittime = 12
+ground.velocity = -4.5
+air.velocity = -2, -3.5
+air.hittime = 16

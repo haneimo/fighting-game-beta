@@ -1,0 +1,9 @@
+# built engine binary / config generated at runtime
+game/Ikemen_GO
+game/Ikemen_GO.exe
+game/save/*
+!game/save/.gitkeep
+game/debug/
+game/save/config.ini
+game/*.log
+game/lib/
